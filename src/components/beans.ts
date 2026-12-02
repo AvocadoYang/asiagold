@@ -1,9 +1,9 @@
-import bean1 from '../assets/img/bean-1.png'
-import bean2 from '../assets/img/bean-2.png'
-import bean3 from '../assets/img/bean-3.png'
-import bean4 from '../assets/img/bean-4.png'
-import beanLogo1 from '../assets/img/bean-logo-1.png'
-import beanLogo2 from '../assets/img/bean-logo-2.png'
+import bean1 from '../assets/img/bean-1.webp'
+import bean2 from '../assets/img/bean-2.webp'
+import bean3 from '../assets/img/bean-3.webp'
+import bean4 from '../assets/img/bean-4.webp'
+import beanLogo1 from '../assets/img/bean-logo-1.webp'
+import beanLogo2 from '../assets/img/bean-logo-2.webp'
 
 export const beanImages = [bean1, bean2, bean3, bean4]
 

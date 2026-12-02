@@ -1,4 +1,4 @@
-import logo from '../assets/img/logo.png'
+import logo from '../assets/img/logo.webp'
 import { navItems, site } from '../config/site'
 import SocialLinks from './SocialLinks'
 

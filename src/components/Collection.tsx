@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import ingots from '../assets/img/ingots.jpg'
-import ingotFeature from '../assets/img/ingot-feature.jpg'
+import ingots from '../assets/img/ingots.webp'
+import ingotFeature from '../assets/img/ingot-feature.webp'
 import { site } from '../config/site'
 import Reveal from './Reveal'
 

@@ -8,7 +8,7 @@ import {
   type MotionValue,
 } from 'framer-motion'
 import { HiArrowDown } from 'react-icons/hi2'
-import logo from '../assets/img/logo.png'
+import logo from '../assets/img/logo.webp'
 import { site } from '../config/site'
 import { beanImages, logoBeanImages } from './beans'
 

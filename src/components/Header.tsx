@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Drawer } from 'antd'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { HiMiniBars3, HiMiniXMark } from 'react-icons/hi2'
-import logo from '../assets/img/logo.png'
+import logo from '../assets/img/logo.webp'
 import { navItems, site } from '../config/site'
 import SocialLinks from './SocialLinks'
 
