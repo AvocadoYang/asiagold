@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 /**
- * 亞洲銀樓 品牌金條（純 SVG 繪製）
+ * 亞洲珠寶銀樓 品牌金條（純 SVG 繪製）
  * 正面壓印 Logo：橢圓外框、光芒、鑽石與 AsiA 字樣，以及 9999 純度標示。
  */
 export default function GoldBar({ className, weight = '1 兩' }: { className?: string; weight?: string }) {
@@ -28,7 +28,7 @@ export default function GoldBar({ className, weight = '1 兩' }: { className?: s
       viewBox="0 0 200 320"
       className={className}
       role="img"
-      aria-label="亞洲銀樓 9999 純金金條"
+      aria-label="亞洲珠寶銀樓 9999 純金金條"
     >
       <defs>
         {/* 金條本體：斜向多段金色漸層，模擬金屬反光 */}
@@ -164,12 +164,12 @@ export default function GoldBar({ className, weight = '1 兩' }: { className?: s
         <text
           x="100"
           y="284"
-          fontSize="13"
-          letterSpacing="3"
+          fontSize="11"
+          letterSpacing="1"
           fontFamily="'Noto Serif TC', serif"
           fontWeight="700"
         >
-          亞洲銀樓・{weight}
+          亞洲珠寶銀樓・{weight}
         </text>
       </g>
 

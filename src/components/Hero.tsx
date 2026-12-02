@@ -32,7 +32,7 @@ const BEANS: BeanSpec[] = [
   { x: 22, y: 86, s: 3.2, depth: 0.35, rot: 90, delay: 0.9, img: 0 },
   { x: 76, y: 10, s: 3.6, depth: 0.4, rot: -10, delay: 0.2, img: 3 },
   { x: 88, y: 26, s: 8, depth: 0.95, rot: 45, delay: 0.45, img: 0 },
-  { x: 80, y: 58, s: 5, depth: 0.6, rot: -60, delay: 0.65, img: 2, mobileHide: true },
+  { x: 88, y: 68, s: 5, depth: 0.6, rot: -60, delay: 0.65, img: 2, mobileHide: true },
   { x: 92, y: 76, s: 3, depth: 0.3, rot: 15, delay: 0.85, img: 1, mobileHide: true },
   { x: 70, y: 84, s: 6.5, depth: 0.8, rot: 120, delay: 1.0, img: 3 },
   { x: 58, y: 92, s: 2.4, depth: 0.25, rot: 0, delay: 1.15, img: 0, mobileHide: true },

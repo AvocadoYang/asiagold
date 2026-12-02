@@ -16,7 +16,7 @@ export default function SocialSection() {
         <Reveal className="section-head">
           <p className="eyebrow eyebrow--light">Follow Us</p>
           <h2 className="section-title section-title--light">社群與線上商城</h2>
-          <p className="section-desc section-desc--light">不在門市，也能隨時與亞洲銀樓相遇</p>
+          <p className="section-desc section-desc--light">不在門市，也能隨時與亞洲珠寶銀樓相遇</p>
         </Reveal>
 
         <div className="social-sec__grid">

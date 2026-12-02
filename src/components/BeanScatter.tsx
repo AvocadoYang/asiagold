@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { beanImages, seeded } from './beans'
+import BeanJar from './BeanJar'
 
 type Particle = {
   tx: number // 終點 vw
@@ -8,7 +9,7 @@ type Particle = {
   size: number // vmin
   rot: number
   img: number
-  start: number // 開始散開的捲動進度
+  start: number // 從瓶口噴出的捲動進度
   depth: number
 }
 
@@ -26,7 +27,7 @@ function makeParticles(count: number): Particle[] {
       size: 2.4 + depth * 6.5 * (0.6 + rand() * 0.6),
       rot: (rand() - 0.5) * 540,
       img: i % beanImages.length,
-      start: rand() * 0.12,
+      start: 0.13 + rand() * 0.14,
       depth,
     })
   }
@@ -34,17 +35,18 @@ function makeParticles(count: number): Particle[] {
 }
 
 function Particle({ p, progress }: { p: Particle; progress: MotionValue<number> }) {
-  const range = [p.start, 0.55 + p.start * 0.5]
+  const range = [p.start, p.start + 0.3]
   const x = useTransform(progress, range, ['0vw', `${p.tx}vw`])
-  // 先往上彈起再落下：拋物線感
+  // 從瓶口往上噴出再落下：拋物線感
   const y = useTransform(
     progress,
-    [range[0], (range[0] + range[1]) / 2, range[1], 1],
-    ['0vh', `${p.ty * 0.5 - 12 * p.depth}vh`, `${p.ty}vh`, `${p.ty + 6 * p.depth}vh`],
+    [range[0], range[0] + 0.1, range[1], 1],
+    ['0vh', `${p.ty * 0.3 - (14 + 10 * p.depth)}vh`, `${p.ty}vh`, `${p.ty + 6 * p.depth}vh`],
   )
   const rotate = useTransform(progress, range, [0, p.rot])
-  const scale = useTransform(progress, [p.start, range[1]], [0.35, 1])
-  const opacity = useTransform(progress, [0, 0.05], [0.6, 1])
+  const scale = useTransform(progress, [p.start, p.start + 0.12], [0.3, 1])
+  // 噴出前藏在瓶子裡
+  const opacity = useTransform(progress, [p.start, p.start + 0.015], [0, 1])
 
   return (
     <motion.img
@@ -73,22 +75,25 @@ export default function BeanScatter() {
 
   const titleOpacity = useTransform(scrollYProgress, [0.35, 0.6], [0, 1])
   const titleScale = useTransform(scrollYProgress, [0.35, 0.65], [0.85, 1])
-  const introOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0])
-  const ringScale = useTransform(scrollYProgress, [0, 0.6], [0.2, 1.6])
-  const ringOpacity = useTransform(scrollYProgress, [0, 0.1, 0.6], [0, 0.7, 0])
+  const introOpacity = useTransform(scrollYProgress, [0, 0.1], [1, 0])
+  // 軟木塞彈開瞬間的光圈
+  const ringScale = useTransform(scrollYProgress, [0.11, 0.5], [0.1, 1.8])
+  const ringOpacity = useTransform(scrollYProgress, [0.11, 0.15, 0.5], [0, 0.8, 0])
 
   return (
     <section className="scatter" ref={ref} aria-label="金豆散落">
       <div className="scatter__sticky">
         <motion.div className="scatter__ring" style={{ scale: ringScale, opacity: ringOpacity }} />
         <div className="scatter__stage" aria-hidden>
+          <BeanJar progress={scrollYProgress} />
           {particles.map((p, i) => (
             <Particle key={i} p={p} progress={scrollYProgress} />
           ))}
         </div>
 
         <motion.p className="scatter__intro" style={{ opacity: introOpacity }}>
-          繼續向下滑動
+          <strong>一瓶小金豆，存起一份福氣</strong>
+          <span>繼續向下滑動，打開瓶子</span>
         </motion.p>
 
         <motion.div className="scatter__text" style={{ opacity: titleOpacity, scale: titleScale }}>
@@ -100,7 +105,7 @@ export default function BeanScatter() {
           </h2>
           <p className="scatter__sub">
             <span>小金豆・存金好入門　</span>
-            <span>從一顆開始，累積滿滿的幸福</span>
+            <span>從一顆開始，一點一滴存滿一整瓶幸福</span>
           </p>
         </motion.div>
       </div>

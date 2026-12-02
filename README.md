@@ -1,4 +1,4 @@
-# 亞洲銀樓 品牌網站
+# 亞洲珠寶銀樓 品牌網站
 
 Vite + React + TypeScript，使用 antd、framer-motion、react-icons。
 

@@ -26,7 +26,7 @@ export default function Collection() {
           <div className="arch">
             <motion.img
               src={ingots}
-              alt="亞洲銀樓 純金元寶"
+              alt="亞洲珠寶銀樓 純金元寶"
               style={{ y: imgY, scale: imgScale }}
               loading="lazy"
             />

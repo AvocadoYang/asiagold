@@ -1,4 +1,4 @@
-const words = ['PURE GOLD 9999', '亞洲銀樓', 'FINE JEWELRY', '黃金・鑽石・珠寶', 'TRUSTED CRAFT', '金飾回收']
+const words = ['PURE GOLD 9999', '亞洲珠寶銀樓', 'FINE JEWELRY', '黃金・鑽石・珠寶', 'TRUSTED CRAFT', '金飾回收']
 
 export default function Marquee() {
   const row = [...words, ...words]

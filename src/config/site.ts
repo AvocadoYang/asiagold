@@ -4,21 +4,23 @@
  */
 
 export const site = {
-  nameZh: '亞洲銀樓',
+  nameZh: '亞洲珠寶銀樓',
   nameEn: 'ASIA JEWELRY',
   slogan: '以金為誓・以心相傳',
   intro:
-    '從一枚金飾到一份傳家的心意，亞洲銀樓以純金工藝與誠信價格，陪伴每一個值得紀念的時刻。',
+    '從一枚金飾到一份傳家的心意，亞洲珠寶銀樓以純金工藝與誠信價格，陪伴每一個值得紀念的時刻。',
 
-  // TODO: 換成實際門市資訊
   contact: {
-    address: '請填入門市地址',
-    phone: '請填入門市電話',
+    address: '40044 臺中市中區光復里成功路 242 號',
+    phone: '04-2226-7588',
     hours: [
-      { label: '週一至週六', value: '10:00 – 20:00' },
-      { label: '週日', value: '公休 / 請填入' },
+      { label: '週一至週六', value: '10:10 – 20:00' },
+      { label: '週日', value: '11:30 – 18:00' },
     ],
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%9E%E6%B4%B2%E9%8A%80%E6%A8%93',
+    // Google 地圖：以店名 + 地址搜尋，確保定位到門市
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('亞洲珠寶銀樓 臺中市中區成功路242號'),
   },
 
   // TODO: 換成實際粉專 / 帳號 / 賣場網址

@@ -1,5 +1,5 @@
 /* =========================================================
-   亞洲銀樓 — Global styles
+   亞洲珠寶銀樓 — Global styles
    色彩取自 Logo：深藍 + 珊瑚紅，搭配金色與象牙白
    ========================================================= */
 :root {
@@ -454,7 +454,8 @@ section[id] {
 .hero__title {
   font-family: var(--font-serif);
   font-weight: 900;
-  font-size: clamp(44px, 8.4vw, 108px);
+  font-size: clamp(30px, 8.6vw, 108px);
+  white-space: nowrap;
   line-height: 1.1;
   margin: 4px 0 12px;
   padding-left: 0.24em; /* 平衡字距造成的右偏 */
@@ -753,7 +754,7 @@ section[id] {
    ========================================================= */
 .scatter {
   position: relative;
-  height: 260vh;
+  height: 340vh;
   background: linear-gradient(180deg, var(--navy-900), var(--navy-800) 50%, var(--navy-900));
 }
 .scatter__sticky {
@@ -795,11 +796,64 @@ section[id] {
 }
 .scatter__intro {
   position: absolute;
-  bottom: 12%;
+  top: 14%;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding-inline: 20px;
+}
+.scatter__intro strong {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: 0.24em;
+  color: var(--gold-100);
+}
+.scatter__intro span {
   color: var(--gold-300);
-  letter-spacing: 0.5em;
+  letter-spacing: 0.4em;
   font-size: 13px;
+}
+
+/* 存金小瓶 —— 瓶口對齊舞台中心（金豆噴出點） */
+.jar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(150px, 26vmin, 270px);
+  aspect-ratio: 2 / 3;
+  translate: -50% -13.3%;
+  transform-origin: 50% 13.3%;
+  z-index: 1;
+}
+.jar__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+}
+.jar__glow {
+  position: absolute;
+  inset: -30% -60%;
+  background: radial-gradient(ellipse at 50% 55%, rgba(240, 213, 138, 0.35), transparent 60%);
+  pointer-events: none;
+}
+.jar__cork {
+  position: absolute;
+  left: 27%;
+  width: 46%;
+  top: -4.5%;
+  z-index: 2;
+}
+.jar__cork svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
 }
 .scatter__text {
   position: relative;
@@ -808,7 +862,8 @@ section[id] {
   color: #fff;
   padding: 36px 40px;
   border-radius: 28px;
-  background: radial-gradient(ellipse at center, rgba(14, 20, 64, 0.92) 40%, rgba(14, 20, 64, 0) 75%);
+  background: radial-gradient(ellipse at center, rgba(14, 20, 64, 0.5) 35%, rgba(14, 20, 64, 0) 75%);
+  text-shadow: 0 2px 18px rgba(14, 20, 64, 0.9);
 }
 .scatter__text h2 {
   font-family: var(--font-serif);
@@ -821,6 +876,8 @@ section[id] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 20px rgba(14, 20, 64, 0.9));
 }
 .scatter__sub {
   margin: 0;
@@ -1354,7 +1411,7 @@ section[id] {
   }
 
   .scatter {
-    height: 220vh;
+    height: 300vh;
   }
   .scatter__bean {
     --k: 1.6;
