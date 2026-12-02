@@ -1,12 +1,12 @@
 import { useId } from 'react'
 import { motion, useTransform, type MotionValue } from 'framer-motion'
-import { beanImages, seeded } from './beans'
+import { beanImages, logoBeanImages, seeded } from './beans'
 
 /** 瓶身輪廓（viewBox 0 0 200 300，瓶口約在 y=40） */
 const BODY =
   'M48 54 V68 Q48 80 34 90 Q30 93 30 102 V268 Q30 292 54 292 H146 Q170 292 170 268 V102 Q170 93 166 90 Q152 80 152 68 V54 Z'
 
-type Inner = { x: number; y: number; s: number; img: number; leave: number }
+type Inner = { x: number; y: number; s: number; img: number; leave: number; logo: boolean }
 
 /** 瓶內堆疊的金豆：由下往上排，越上層越早被倒出 */
 function makeInner(): Inner[] {
@@ -29,6 +29,8 @@ function makeInner(): Inner[] {
         y: r.y + (rand() - 0.5) * 5,
         s: 30 + rand() * 6,
         img: (ri + xi) % beanImages.length,
+        // 瓶中隔著玻璃看得到幾顆壓印 logo 的金豆
+        logo: (ri === 1 && xi === 1) || (ri === 4 && xi === 2),
         // 上層 (ri 大) 先離開
         leave: 0.15 + ((total - 1 - ri) / total) * 0.22 + rand() * 0.03,
       })
@@ -43,7 +45,7 @@ function InnerBean({ b, progress }: { b: Inner; progress: MotionValue<number> })
   const y = useTransform(progress, [b.leave - 0.02, b.leave + 0.03], [0, -(b.y - 30)])
   return (
     <motion.image
-      href={beanImages[b.img]}
+      href={b.logo ? logoBeanImages[b.img % logoBeanImages.length] : beanImages[b.img]}
       x={b.x - b.s / 2}
       y={b.y - b.s / 2}
       width={b.s}

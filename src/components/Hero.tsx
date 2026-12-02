@@ -10,7 +10,7 @@ import {
 import { HiArrowDown } from 'react-icons/hi2'
 import logo from '../assets/img/logo.png'
 import { site } from '../config/site'
-import { beanImages } from './beans'
+import { beanImages, logoBeanImages } from './beans'
 
 type BeanSpec = {
   x: number // 位置 %
@@ -20,12 +20,13 @@ type BeanSpec = {
   rot: number
   delay: number
   img: number
+  logo?: boolean // 壓印 logo 的金豆
   mobileHide?: boolean
 }
 
 // 手工排列在畫面四周，避開中央文字
 const BEANS: BeanSpec[] = [
-  { x: 6, y: 18, s: 7, depth: 0.9, rot: 20, delay: 0.1, img: 0 },
+  { x: 6, y: 18, s: 7, depth: 0.9, rot: -12, delay: 0.1, img: 0, logo: true },
   { x: 16, y: 62, s: 4.5, depth: 0.55, rot: -30, delay: 0.35, img: 2, mobileHide: true },
   { x: 4, y: 80, s: 9, depth: 1, rot: 60, delay: 0.55, img: 1 },
   { x: 25, y: 12, s: 2.8, depth: 0.3, rot: 0, delay: 0.75, img: 3, mobileHide: true },
@@ -34,7 +35,7 @@ const BEANS: BeanSpec[] = [
   { x: 88, y: 26, s: 8, depth: 0.95, rot: 45, delay: 0.45, img: 0 },
   { x: 88, y: 68, s: 5, depth: 0.6, rot: -60, delay: 0.65, img: 2, mobileHide: true },
   { x: 92, y: 76, s: 3, depth: 0.3, rot: 15, delay: 0.85, img: 1, mobileHide: true },
-  { x: 70, y: 84, s: 6.5, depth: 0.8, rot: 120, delay: 1.0, img: 3 },
+  { x: 70, y: 84, s: 6.5, depth: 0.8, rot: 14, delay: 1.0, img: 1, logo: true },
   { x: 58, y: 92, s: 2.4, depth: 0.25, rot: 0, delay: 1.15, img: 0, mobileHide: true },
   { x: 36, y: 90, s: 4, depth: 0.5, rot: -45, delay: 1.25, img: 1 },
   { x: 64, y: 16, s: 2.2, depth: 0.2, rot: 30, delay: 1.3, img: 2, mobileHide: true },
@@ -72,7 +73,7 @@ function Bean({
       }}
     >
       <motion.img
-        src={beanImages[spec.img]}
+        src={spec.logo ? logoBeanImages[spec.img % logoBeanImages.length] : beanImages[spec.img]}
         alt=""
         draggable={false}
         initial={{ y: '-110vh', rotate: spec.rot - 180, opacity: 0 }}

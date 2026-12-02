@@ -1,7 +1,7 @@
 import { HiOutlineMapPin, HiOutlinePhone, HiOutlineClock } from 'react-icons/hi2'
 import { site } from '../config/site'
 import Reveal from './Reveal'
-import { beanImages } from './beans'
+import { logoBeanImages } from './beans'
 
 export default function Contact() {
   const { address, phone, hours, mapUrl } = site.contact
@@ -49,7 +49,7 @@ export default function Contact() {
               </div>
             </li>
           </ul>
-          <img src={beanImages[0]} alt="" aria-hidden className="contact__bean" />
+          <img src={logoBeanImages[0]} alt="" aria-hidden className="contact__bean" />
         </Reveal>
       </div>
     </section>

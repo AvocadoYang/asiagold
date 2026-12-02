@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { beanImages, seeded } from './beans'
+import { beanImages, logoBeanImages, seeded } from './beans'
 import BeanJar from './BeanJar'
 
 type Particle = {
@@ -11,6 +11,7 @@ type Particle = {
   img: number
   start: number // 從瓶口噴出的捲動進度
   depth: number
+  logo: boolean
 }
 
 function makeParticles(count: number): Particle[] {
@@ -29,6 +30,8 @@ function makeParticles(count: number): Particle[] {
       img: i % beanImages.length,
       start: 0.13 + rand() * 0.14,
       depth,
+      // 前景較大的豆子中，零星藏幾顆亞洲 logo
+      logo: depth > 0.6 && i % 6 === 1,
     })
   }
   return list
@@ -50,7 +53,7 @@ function Particle({ p, progress }: { p: Particle; progress: MotionValue<number> 
 
   return (
     <motion.img
-      src={beanImages[p.img]}
+      src={p.logo ? logoBeanImages[p.img % logoBeanImages.length] : beanImages[p.img]}
       alt=""
       draggable={false}
       className="scatter__bean"
